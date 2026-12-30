@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автостоянка на Думан-2 — охраняемая стоянка 24/7 в Алматы</title>
+<meta name="description" content="Охраняемая автостоянка на Думан-2, 30/2 в Алматы: круглосуточно, 50 мест, 500 ₸ в сутки, 15 000 ₸ в месяц, оплата наличными и по QR. Телефон +7 777 224 44 44.">
+<link rel="canonical" href="https://pro100site.github.io/avtostoyanka-duman2/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pro100site.github.io/avtostoyanka-duman2/">
+<meta property="og:title" content="Автостоянка на Думан-2 — охраняемая стоянка 24/7 в Алматы">
+<meta property="og:description" content="Круглосуточная охраняемая стоянка на 50 машин. 500 ₸/сутки, 15 000 ₸/месяц. Микрорайон Думан-2, 30/2 · 4,3 в 2ГИС.">
+<meta property="og:image" content="https://pro100site.github.io/avtostoyanka-duman2/img/og-cover.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="kk_KZ">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --asph:#14181E; --asph2:#1D232C; --concrete:#F2F0E9; --paper:#FBFAF6;
+  --ink:#141A22; --mut:#5D6874; --blue:#1553D6; --blue2:#0E3FA8; --blue-l:#DCE6FB;
+  --yel:#FFD21F; --line:#DEDACE; --r:14px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--concrete);color:var(--ink);
+  font:400 16px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Oswald","Arial Narrow",sans-serif;font-weight:600;margin:0;line-height:1.05;
+  text-transform:uppercase;letter-spacing:.005em}
+.wrap{width:min(100% - 32px,1120px);margin:0 auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* ---------- шапка ---------- */
+.hd{position:sticky;top:0;z-index:60;background:var(--asph);color:#F4F3EE;
+  border-bottom:1px solid rgba(255,255,255,.1)}
+.hd::before{content:"";display:block;height:4px;
+  background:repeating-linear-gradient(90deg,var(--yel) 0 14px,transparent 14px 28px)}
+.hd-in{display:flex;align-items:center;gap:6px;width:min(100% - 20px,1120px);
+  margin:0 auto;padding:8px 0;min-height:60px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:0 1 auto;overflow:hidden}
+.logo{flex:none;width:38px;height:38px;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;background:var(--blue);color:#fff;font:600 24px/1 "Oswald",sans-serif;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+.brand-t{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.brand-t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font:600 17px/1.1 "Oswald",sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.brand-t em{display:none;font-style:normal;font:500 10px/1.25 "JetBrains Mono",monospace;
+  color:#9BA7B5;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-tel{flex:0 0 auto;background:var(--yel);color:#14181E;border-radius:8px;
+  padding:11px 11px;font:700 11.5px/1 "Inter",sans-serif;white-space:nowrap}
+@media(min-width:680px){.brand-t b{font-size:19px}.brand-t em{display:block}
+  .hd-tel{padding:12px 15px;font-size:13px}}
+@media(min-width:960px){.hd-in{min-height:70px;gap:10px}}
+
+/* ---------- кнопки ---------- */
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;
+  padding:14px 18px;border-radius:10px;font:600 14.5px/1.2 "Inter",sans-serif;
+  border:1px solid transparent;cursor:pointer}
+.btn-a{background:var(--blue);color:#fff}
+.btn-a:hover{background:var(--blue2)}
+.btn-o{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-o:hover{border-color:var(--yel);color:var(--yel)}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:470px;margin:22px 0 0}
+@media(max-width:359px){.cta{grid-template-columns:1fr}}
+
+/* ---------- герой ---------- */
+.hero{position:relative;overflow:hidden;color:#F4F3EE;padding:26px 0 32px;
+  background:linear-gradient(180deg,#171C24 0%,#10141A 100%)}
+.hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,210,31,.22),rgba(255,210,31,0) 68%);
+  pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:22px}
+.kick{display:flex;align-items:center;gap:9px;font:500 10.5px/1.4 "JetBrains Mono",monospace;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--yel)}
+.kick i{width:22px;height:3px;background:var(--yel);display:block;flex:none}
+h1{font-size:clamp(2.15rem,10.4vw,4.2rem);margin:14px 0 0}
+h1 em{font-style:normal;color:var(--yel)}
+.lead{max-width:56ch;margin:16px 0 0;color:#BAC5D2;font-size:15.5px}
+.plates{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.plate{border-radius:10px;padding:12px 15px;border:2px solid var(--yel);
+  background:rgba(255,210,31,.08);min-width:132px}
+.plate b{display:block;font:600 27px/1 "Oswald",sans-serif;color:var(--yel);white-space:nowrap}
+.plate span{display:block;font:500 11px/1.3 "JetBrains Mono",monospace;color:#BAC5D2;
+  margin-top:5px;text-transform:uppercase;letter-spacing:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 13px;
+  font:500 12px/1.2 "JetBrains Mono",monospace;color:#D5DEE8}
+.chips b{color:var(--yel);font-weight:500}
+.hero-fig{position:relative;margin:0;border-radius:var(--r);overflow:hidden;
+  aspect-ratio:16/10;border:1px solid rgba(255,255,255,.14);background:#0F1319}
+.hero-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-fig figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,24,30,.85);
+  color:#F4F3EE;padding:7px 11px;border-radius:999px;
+  font:500 11px/1.2 "JetBrains Mono",monospace}
+@media(min-width:920px){
+  .hero{padding:40px 0 44px}
+  .hero-grid{grid-template-columns:1.03fr .97fr;gap:34px;align-items:center}
+  .hero-fig{aspect-ratio:auto;min-height:520px}
+}
+
+/* ---------- полоса разметки ---------- */
+.band{background:var(--blue);color:#fff;padding:15px 0}
+.band-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;justify-content:space-between}
+.band b{font:600 22px/1 "Oswald",sans-serif;letter-spacing:.04em}
+.band span{font:500 11.5px/1.4 "JetBrains Mono",monospace;color:#D5E1FB;
+  letter-spacing:.07em;text-transform:uppercase}
+.band .track{flex:1 1 160px;min-width:120px;height:5px;border-radius:99px;
+  background:repeating-linear-gradient(90deg,var(--yel) 0 16px,rgba(255,255,255,.35) 16px 32px)}
+
+/* ---------- секции ---------- */
+.sec{padding:54px 0 0}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.num{font:500 10.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.15em;color:var(--blue);
+  text-transform:uppercase}
+h2{font-size:clamp(1.75rem,7vw,2.9rem);max-width:22ch}
+.sec-lead{color:var(--mut);font-size:15.5px;max-width:64ch;margin:0}
+
+/* ---------- тарифы ---------- */
+.tar{display:grid;grid-template-columns:1fr;gap:12px}
+.tc{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);padding:18px;
+  display:flex;flex-direction:column;gap:6px;min-width:0;position:relative;overflow:hidden}
+.tc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}
+.tc .sn{font:500 11px/1 "JetBrains Mono",monospace;color:var(--blue);letter-spacing:.1em}
+.tc b{font:600 28px/1.05 "Oswald",sans-serif;letter-spacing:.01em}
+.tc p{margin:0;color:var(--mut);font-size:13.5px}
+.tc .note{font:500 11px/1.2 "JetBrains Mono",monospace;color:var(--blue2);margin-top:4px}
+@media(min-width:760px){.tar{grid-template-columns:repeat(3,1fr);gap:14px}}
+
+/* ---------- факты ---------- */
+.box{margin-top:22px;border-radius:16px;overflow:hidden;color:#F4F3EE;
+  background:linear-gradient(160deg,#1E2530 0%,#14181E 100%);padding:26px 20px}
+.box h3{font-size:clamp(1.55rem,6.2vw,2.3rem);max-width:20ch}
+.box p{color:#BAC5D2;font-size:14.5px;max-width:60ch}
+.box .facts{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+.fact{border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:15px}
+.fact b{display:block;font:600 30px/1 "Oswald",sans-serif;color:var(--yel)}
+.fact span{display:block;font:600 14px/1.2 "Inter",sans-serif;margin-top:5px}
+.fact p{margin:6px 0 0;color:#9EABB9;font-size:13px}
+@media(min-width:760px){.box{padding:32px 28px}.box .facts{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- галерея ---------- */
+.gal{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+.ph{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.ph img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.ph figcaption{padding:11px 14px;font:500 11.5px/1.35 "JetBrains Mono",monospace;color:var(--mut);
+  border-top:1px solid var(--line)}
+@media(min-width:760px){.gal{grid-template-columns:repeat(3,1fr);gap:16px}}
+
+/* ---------- шаги ---------- */
+.steps{margin:0;padding:0;list-style:none;position:relative}
+.steps::before{content:"";position:absolute;left:10px;top:8px;bottom:14px;width:2px;
+  background:repeating-linear-gradient(180deg,var(--blue) 0 8px,transparent 8px 16px)}
+.step{position:relative;padding:0 0 22px 38px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:3px;top:5px;width:16px;height:16px;border-radius:4px;
+  background:var(--blue);box-shadow:0 0 0 4px rgba(21,83,214,.14)}
+.step h3{font-size:23px}
+.step p{margin:6px 0 0;color:var(--mut);font-size:14.5px;max-width:62ch}
+
+/* ---------- рейтинг ---------- */
+.rating{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);
+  padding:22px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
+.rating .big{display:flex;align-items:flex-end;gap:10px}
+.rating .big b{font:600 56px/0.85 "Oswald",sans-serif;color:var(--blue)}
+.rating .big span{color:var(--mut);font:500 12px/1.3 "JetBrains Mono",monospace;padding-bottom:7px}
+.rating p{margin:0;color:var(--mut);font-size:14.5px;flex:1 1 240px;min-width:0}
+.rating a{font:600 13px/1 "Inter",sans-serif;color:var(--blue);border-bottom:2px solid var(--yel);
+  padding-bottom:3px;white-space:nowrap}
+
+/* ---------- контакты ---------- */
+.contacts{display:grid;grid-template-columns:1fr;gap:12px}
+.cc{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--paper);min-width:0}
+.cc .cl{display:block;font:500 10.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.cc .cv{display:block;font-size:15.5px;font-weight:600;word-break:break-word}
+.cc .cv small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:3px}
+.cc .cv a{text-decoration:underline;text-decoration-color:rgba(21,83,214,.55);text-underline-offset:3px}
+@media(min-width:720px){.contacts{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.contacts{grid-template-columns:repeat(3,1fr)}}
+#map{height:300px;border-radius:var(--r);margin-top:16px;border:1px solid var(--line);background:#E4E0D3}
+.map-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;max-width:520px}
+.map-actions .btn-o{border-color:rgba(20,26,34,.3);color:var(--ink)}
+
+/* ---------- подвал ---------- */
+.ft{margin-top:54px;background:var(--asph);color:#A9B4C0;padding:26px 0 96px}
+.ft::before{content:"";display:block;height:4px;margin:-26px 0 24px;
+  background:repeating-linear-gradient(90deg,var(--yel) 0 14px,transparent 14px 28px)}
+.ft p{margin:0 0 8px;font-size:13px}
+.ft b{color:#F4F3EE;font:600 19px/1.2 "Oswald",sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.ft .made{color:var(--yel);font-weight:600}
+.ft .fine{font-size:11.5px;opacity:.75}
+
+/* ---------- липкая панель ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(242,240,233,.97);
+  border-top:1px solid var(--line);transform:translateY(115%);transition:transform .25s ease}
+.sticky.on{transform:none}
+.sticky a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;
+  font:700 13.5px/1 "Inter",sans-serif}
+.sticky .s-wa{background:var(--blue);color:#fff}
+.sticky .s-tel{border:1px solid rgba(20,26,34,.3);color:var(--ink)}
+@media(min-width:920px){.sticky{display:none}.ft{padding-bottom:40px}}
+
+/* ---------- reveal ---------- */
+.reveal{transform:none}
+.js .reveal{transform:translateY(16px);transition:transform .55s ease}
+.js .reveal.in{transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{transform:none;transition:none}}
+@media(max-width:420px){.brand-t b{font-size:15px}}
+@media(max-width:375px){.brand-t b{font-size:14px}.logo{width:34px;height:34px;font-size:22px}}
+@media(max-width:340px){.brand-t b{font-size:12.5px}.logo{width:30px;height:30px;font-size:19px}
+  .hd-tel{font-size:10.5px;padding:9px 9px}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="hd-in">
+    <a class="brand" href="#top" aria-label="Автостоянка на Думан-2">
+      <span class="logo" aria-hidden="true">P</span>
+      <span class="brand-t"><b>Автостоянка</b><em>Думан-2 · 24/7 · охраняемая</em></span>
+    </a>
+    <a class="hd-tel" href="tel:+777****4444">+7 777 224 44 44</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="kick"><i></i>Алматы · микрорайон Думан-2, 30/2</span>
+        <h1>Машина под охраной<br><em>круглые сутки</em></h1>
+        <p class="lead">Охраняемая автостоянка на 50 машин в микрорайоне Думан-2. Оставляйте автомобиль на сутки или на месяц: территория огорожена, ворота открыты круглосуточно, охрана на месте без выходных.</p>
+        <div class="plates">
+          <div class="plate"><b>500 ₸</b><span>сутки</span></div>
+          <div class="plate"><b>15 000 ₸</b><span>месяц</span></div>
+        </div>
+        <div class="cta">
+          <a class="btn btn-a" href="https://wa.me/77772244444?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%BA%D0%B8%20%D0%BD%D0%B0%20%D0%94%D1%83%D0%BC%D0%B0%D0%BD-2%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%B8%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5%20%D0%BC%D0%B5%D1%81%D1%82%D0%B0.">Написать в WhatsApp</a>
+          <a class="btn btn-o" href="tel:+777****4444">Позвонить</a>
+        </div>
+        <ul class="chips">
+          <li><b>★ 4,3</b> в 2ГИС · 16 оценок</li>
+          <li><b>24/7</b> без выходных</li>
+          <li><b>50 мест</b></li>
+          <li><b>охраняемая</b></li>
+        </ul>
+      </div>
+      <figure class="hero-fig">
+        <img src="img/hero.jpg" alt="Охраняемая автостоянка на Думан-2 ночью: ряды машин под фонарями" width="1120" height="700" fetchpriority="high">
+        <figcaption>Думан-2, 30/2 · круглосуточно</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap band-in">
+    <span>Ворота открыты</span>
+    <div class="track" aria-hidden="true"></div>
+    <b>24 / 7</b>
+    <span>без выходных</span>
+  </div>
+</div>
+
+<section class="sec" id="tariffs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">01 / тарифы</span>
+      <h2>Сколько<br>стоит место</h2>
+      <p class="sec-lead">Два тарифа из карточки 2ГИС: посуточно и на месяц. Цена не зависит от марки машины — платите за место на охраняемой территории.</p>
+    </div>
+    <div class="tar">
+      <div class="tc reveal"><span class="sn">01</span><b>Сутки</b><span class="note">500 ₸</span><p>Машина стоит под охраной с вечера до утра или полные сутки — как удобно.</p></div>
+      <div class="tc reveal"><span class="sn">02</span><b>Месяц</b><span class="note">15 000 ₸</span><p>Постоянное место на охраняемой территории: выезжайте и заезжайте в любое время.</p></div>
+      <div class="tc reveal"><span class="sn">03</span><b>Оплата</b><span class="note">Наличные · QR</span><p>Платите на месте: наличными или переводом по QR-коду. Договор не нужен.</p></div>
+    </div>
+
+    <div class="box" id="about">
+      <h3>Что внутри<br>территории</h3>
+      <p>Огороженная площадка в микрорайоне Думан-2: 50 мест для легковых машин, освещение и охрана. Рядом — жилые кварталы, удобно оставить машину и дойти до дома пешком.</p>
+      <div class="facts">
+        <div class="fact reveal"><b>50</b><span>мест</span><p>на охраняемой территории — есть свободные под легковые машины</p></div>
+        <div class="fact reveal"><b>24/7</b><span>круглый год</span><p>ворота и охрана работают без выходных и праздников</p></div>
+        <div class="fact reveal"><b>2</b><span>филиала</span><p>вторая площадка — в селе Бесагаш, тоже круглосуточно</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gal">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">02 / как это выглядит</span>
+      <h2>Площадка<br>и ворота</h2>
+    </div>
+    <div class="gal">
+      <figure class="ph reveal">
+        <img src="img/gate.jpg" alt="Ворота охраняемой стоянки: шлагбаум и сторожка" width="760" height="570" loading="lazy">
+        <figcaption>Въезд · круглосуточно</figcaption>
+      </figure>
+      <figure class="ph reveal">
+        <img src="img/bays.jpg" alt="Размеченные парковочные места на асфальте" width="760" height="570" loading="lazy">
+        <figcaption>50 размеченных мест</figcaption>
+      </figure>
+      <figure class="ph reveal">
+        <img src="img/guard.jpg" alt="Сторож на посту охраны под фонарём" width="760" height="570" loading="lazy">
+        <figcaption>Охрана · круглый год</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">03 / порядок</span>
+      <h2>Как поставить<br>машину</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><h3>Позвоните</h3><p>Наберите +7 777 224 44 44 или напишите в WhatsApp: подскажем, есть ли свободное место, и назовём цену на ваши даты.</p></li>
+      <li class="step reveal"><h3>Заезжайте</h3><p>Микрорайон Думан-2, 30/2. Ворота открыты круглосуточно — охрана встречает и показывает, куда поставить машину.</p></li>
+      <li class="step reveal"><h3>Оплатите</h3><p>500 ₸ за сутки или 15 000 ₸ за месяц. Наличными либо по QR-коду на месте.</p></li>
+      <li class="step reveal"><h3>Машина под охраной</h3><p>Территория огорожена и охраняется круглые сутки. Выезд и заезд — в любое время.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">04 / рейтинг</span>
+      <h2>Что говорят<br>в 2ГИС</h2>
+    </div>
+    <div class="rating reveal">
+      <div class="big"><b>4,3</b><span>в 2ГИС<br>16 оценок</span></div>
+      <p>Средняя оценка стоянки в 2ГИС по 16 оценкам посетителей. Свежие отзывы и оценки можно прочитать в карточке — там же фото площадки и схема проезда.</p>
+      <a href="https://2gis.kz/almaty/firm/70000001081047542" target="_blank" rel="noopener">Открыть отзывы в 2ГИС</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contacts">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">05 / контакты</span>
+      <h2>Как нас найти</h2>
+    </div>
+    <div class="contacts">
+      <div class="cc"><span class="cl">Адрес</span><span class="cv">Микрорайон Думан-2, 30/2<small>Медеуский район, Алматы, 050064</small></span></div>
+      <div class="cc"><span class="cl">Телефон</span><span class="cv">+7 777 224 44 44<small>Звонки — круглосуточно</small></span></div>
+      <div class="cc"><span class="cl">WhatsApp</span><span class="cv">+7 777 224 44 44<small>Напишите, если не дозвонились</small></span></div>
+      <div class="cc"><span class="cl">Часы работы</span><span class="cv">Круглосуточно<small>Без выходных и праздников</small></span></div>
+      <div class="cc"><span class="cl">Оплата</span><span class="cv">Наличные, QR<small>На месте, без договора</small></span></div>
+      <div class="cc"><span class="cl">Второй филиал</span><span class="cv">С. Бесагаш<small>Тоже круглосуточно</small></span></div>
+    </div>
+    <div id="map" role="img" aria-label="Карта: автостоянка, микрорайон Думан-2, 30/2, Алматы"></div>
+    <div class="map-actions">
+      <a class="btn btn-a" href="https://wa.me/77772244444?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%BA%D0%B8%20%D0%BD%D0%B0%20%D0%94%D1%83%D0%BC%D0%B0%D0%BD-2%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%B8%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5%20%D0%BC%D0%B5%D1%81%D1%82%D0%B0.">Написать в WhatsApp</a>
+      <a class="btn btn-o" href="https://2gis.kz/almaty/firm/70000001081047542" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <p><b>Автостоянка</b> — микрорайон Думан-2, 30/2, Медеуский район, Алматы</p>
+    <p><a class="made" href="https://fntai.org" target="_blank" rel="noopener">Сайт создан бесплатно · FNT AI</a></p>
+    <p class="fine">Данные: карточка 2ГИС, декабрь 2026</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a class="s-wa" href="https://wa.me/77772244444?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%BA%D0%B8%20%D0%BD%D0%B0%20%D0%94%D1%83%D0%BC%D0%B0%D0%BD-2%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%B8%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5%20%D0%BC%D0%B5%D1%81%D1%82%D0%B0.">WhatsApp</a>
+  <a class="s-tel" href="tel:+777****4444">Позвонить</a>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var m = L.map('map', {scrollWheelZoom:false}).setView([43.28637, 77.00229], 16);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; OpenStreetMap'
+  }).addTo(m);
+  L.marker([43.28637, 77.00229]).addTo(m).bindPopup('<b>Автостоянка</b><br>Думан-2, 30/2');
+  var st = document.getElementById('sticky');
+  var onScroll = function(){ st.classList.toggle('on', window.scrollY > window.innerHeight * 0.7); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){ io.observe(e); });
+    setTimeout(function(){ els.forEach(function(e){ e.classList.add('in'); }); }, 1400);
+  } else { els.forEach(function(e){ e.classList.add('in'); }); }
+})();
+</script>
+<style>
+.lng-wrap{display:flex;justify-content:center;flex:1 1 auto;min-width:0;padding:0 8px}
+.lng{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px;
+  background:rgba(10,14,20,.55);border-radius:999px;backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lng button{display:flex;align-items:center;gap:5px;border:0;cursor:pointer;padding:4px 8px;
+  border-radius:999px;background:transparent;color:#fff;font:600 11px/1 system-ui,sans-serif;
+  letter-spacing:.04em;opacity:.75;transition:background .15s,opacity .15s}
+.lng button.on{background:#fff;color:#0B1220;opacity:1}
+.lng svg{width:16px;height:11px;border-radius:2px;display:block}
+@media(max-width:520px){.lng button{padding:3px 6px;font-size:10px}.lng b{display:none}.lng-wrap{padding:0 4px}}
+</style>
+<script>
+(function(){
+  var DICT = {"Автостоянка на Думан-2 — охраняемая стоянка 24/7 в Алматы": "Думан-2 автотұрағы — Алматыда тәулік бойы күзетілетін автотұрақ", "Автостоянка": "Автотұрақ", "Думан-2 · 24/7 · охраняемая": "Думан-2 · 24/7 · күзетілетін", "Алматы · микрорайон Думан-2, 30/2": "Алматы · Думан-2 шағын ауданы, 30/2", "Машина под охраной": "Көлік күзетте", "круглые сутки": "тәулік бойы", "Охраняемая автостоянка на 50 машин в микрорайоне Думан-2. Оставляйте автомобиль на сутки или на месяц: территория огорожена, ворота открыты круглосуточно, охрана на месте без выходных.": "Думан-2 шағын ауданында 50 көлікке арналған күзетілетін автотұрақ. Көлігіңізді бір тәулікке немесе бір айға қалдырыңыз: аумақ қоршалған, қақпа тәулік бойы ашық, күзет демалыссыз жұмыс істейді.", "сутки": "тәулік", "месяц": "ай", "Написать в WhatsApp": "WhatsApp-қа жазу", "Позвонить": "Қоңырау шалу", "в 2ГИС · 16 оценок": "2ГИС-те · 16 баға", "без выходных": "демалыссыз", "50 мест": "50 орын", "охраняемая": "күзетілетін", "Думан-2, 30/2 · круглосуточно": "Думан-2, 30/2 · тәулік бойы", "Ворота открыты": "Қақпа ашық", "01 / тарифы": "01 / тарифтер", "Сколько": "Орын", "стоит место": "қанша тұрады", "Два тарифа из карточки 2ГИС: посуточно и на месяц. Цена не зависит от марки машины — платите за место на охраняемой территории.": "2ГИС картасындағы екі тариф: тәулігіне және айына. Баға көлік маркасына байланысты емес — күзетілетін аумақтағы орын үшін төлейсіз.", "Сутки": "Тәулік", "Машина стоит под охраной с вечера до утра или полные сутки — как удобно.": "Көлік кешкіден таңға дейін немесе толық тәулік күзетте тұрады — өзіңізге ыңғайлы.", "Месяц": "Ай", "Постоянное место на охраняемой территории: выезжайте и заезжайте в любое время.": "Күзетілетін аумақтағы тұрақты орын: кез келген уақытта шығып, кіріп жүре беріңіз.", "Оплата": "Төлем", "Наличные · QR": "Қолма-қол · QR", "Платите на месте: наличными или переводом по QR-коду. Договор не нужен.": "Орнында төлеңіз: қолма-қол ақшамен немесе QR-код арқылы аударыммен. Шарт қажет емес.", "Что внутри": "Аумақта", "территории": "не бар", "Огороженная площадка в микрорайоне Думан-2: 50 мест для легковых машин, освещение и охрана. Рядом — жилые кварталы, удобно оставить машину и дойти до дома пешком.": "Думан-2 шағын ауданындағы қоршалған алаң: жеңіл көліктерге 50 орын, жарықтандыру және күзет. Жақын жерде тұрғын кварталдар — көлікті қалдырып, үйге жаяу баруға ыңғайлы.", "мест": "орын", "на охраняемой территории — есть свободные под легковые машины": "күзетілетін аумақта — жеңіл көліктерге бос орын бар", "круглый год": "жыл бойы", "ворота и охрана работают без выходных и праздников": "қақпа мен күзет демалыссыз және мерекесіз жұмыс істейді", "филиала": "филиал", "вторая площадка — в селе Бесагаш, тоже круглосуточно": "екінші алаң — Бесағаш ауылында, ол да тәулік бойы", "02 / как это выглядит": "02 / қалай көрінеді", "Площадка": "Алаң", "и ворота": "және қақпа", "Въезд · круглосуточно": "Кіреберіс · тәулік бойы", "50 размеченных мест": "50 белгіленген орын", "Охрана · круглый год": "Күзет · жыл бойы", "03 / порядок": "03 / тәртіп", "Как поставить": "Көлікті қалай", "машину": "қою керек", "Позвоните": "Қоңырау шалыңыз", "Наберите +7 777 224 44 44 или напишите в WhatsApp: подскажем, есть ли свободное место, и назовём цену на ваши даты.": "+7 777 224 44 44 нөміріне қоңырау шалыңыз немесе WhatsApp-қа жазыңыз: бос орын бар-жоғын айтып, күндеріңізге бағасын атаймыз.", "Заезжайте": "Кіріңіз", "Микрорайон Думан-2, 30/2. Ворота открыты круглосуточно — охрана встречает и показывает, куда поставить машину.": "Думан-2 шағын ауданы, 30/2. Қақпа тәулік бойы ашық — күзетші қарсы алып, көлікті қайда қоюды көрсетеді.", "Оплатите": "Төлеңіз", "500 ₸ за сутки или 15 000 ₸ за месяц. Наличными либо по QR-коду на месте.": "Бір тәулікке 500 ₸ немесе айына 15 000 ₸. Орнында қолма-қол ақшамен немесе QR-код арқылы.", "Территория огорожена и охраняется круглые сутки. Выезд и заезд — в любое время.": "Аумақ қоршалған және тәулік бойы күзетіледі. Кез келген уақытта кіріп-шығуға болады.", "04 / рейтинг": "04 / рейтинг", "Что говорят": "Пікірлер", "в 2ГИС": "2ГИС-те", "16 оценок": "16 баға", "Средняя оценка стоянки в 2ГИС по 16 оценкам посетителей. Свежие отзывы и оценки можно прочитать в карточке — там же фото площадки и схема проезда.": "2ГИС-тегі автотұрақтың орташа бағасы — 16 баға бойынша. Жаңа пікірлер мен бағаларды картадан оқуға болады — онда алаңның суреттері мен жол схемасы да бар.", "Открыть отзывы в 2ГИС": "2ГИС-те пікірлерді ашу", "05 / контакты": "05 / байланыс", "Как нас найти": "Бізді қалай табуға болады", "Адрес": "Мекенжай", "Микрорайон Думан-2, 30/2": "Думан-2 шағын ауданы, 30/2", "Медеуский район, Алматы, 050064": "Медеу ауданы, Алматы, 050064", "Телефон": "Телефон", "Звонки — круглосуточно": "Қоңыраулар — тәулік бойы", "Напишите, если не дозвонились": "Қоңырау жетпесе, жазыңыз", "Часы работы": "Жұмыс уақыты", "Круглосуточно": "Тәулік бойы", "Без выходных и праздников": "Демалыссыз және мерекесіз", "Наличные, QR": "Қолма-қол, QR", "На месте, без договора": "Орнында, шартсыз", "Второй филиал": "Екінші филиал", "С. Бесагаш": "Бесағаш а.", "Тоже круглосуточно": "Ол да тәулік бойы", "Открыть в 2ГИС": "2ГИС-те ашу", "— микрорайон Думан-2, 30/2, Медеуский район, Алматы": "— Думан-2 шағын ауданы, 30/2, Медеу ауданы, Алматы", "Сайт создан бесплатно · FNT AI": "Сайт тегін жасалды · FNT AI", "Данные: карточка 2ГИС, декабрь 2026": "Деректер: 2ГИС картасы, 2026 жылғы желтоқсан", "Автостоянка на Думан-2": "Думан-2 автотұрағы", "Охраняемая автостоянка на Думан-2 ночью: ряды машин под фонарями": "Думан-2 күзетілетін автотұрағы түнде: шамдар астындағы көлік қатарлары", "Ворота охраняемой стоянки: шлагбаум и сторожка": "Күзетілетін тұрақтың қақпасы: шлагбаум мен күзетші үйшігі", "Размеченные парковочные места на асфальте": "Асфальттағы белгіленген тұрақ орындары", "Сторож на посту охраны под фонарём": "Шам астындағы күзет бекетіндегі күзетші", "Карта: автостоянка, микрорайон Думан-2, 30/2, Алматы": "Карта: автотұрақ, Думан-2 шағын ауданы, 30/2, Алматы"};
+  var DEFAULT = 'kk';
+  var KEY = 'prosite_lang';
+  var root = document.documentElement;
+  var TITLE0 = document.title;
+
+  function walk(node, cb){
+    if (node.nodeType === 3) { cb(node); return; }
+    if (node.nodeType !== 1) return;
+    if (node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.tagName === 'TEXTAREA') return;
+    if (node.classList && node.classList.contains('lng')) return;
+    for (var i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i], cb);
+  }
+  function swapAttr(el, name){
+    var v = el.getAttribute(name);
+    if (!v) return;
+    if (el.getAttribute('data-orig-' + name) === null) el.setAttribute('data-orig-' + name, v);
+    var key = v.trim();
+    if (DICT[key]) el.setAttribute(name, v.replace(key, DICT[key]));
+    else {
+      var orig = el.getAttribute('data-orig-' + name);
+      if (orig) el.setAttribute(name, orig);
+    }
+  }
+  function translate(){
+    walk(document.body, function (t) {
+      var v = t.nodeValue;
+      if (!v || !v.trim()) return;
+      if (t.__ru === undefined) t.__ru = v;
+      var key = v.trim();
+      if (DICT[key]) {
+        var pre = v.slice(0, v.indexOf(key));
+        var post = v.slice(v.indexOf(key) + key.length);
+        t.nodeValue = pre + DICT[key] + post;
+      } else {
+        t.nodeValue = t.__ru;
+      }
+    });
+    ['alt','aria-label','title','placeholder'].forEach(function (a) {
+      document.querySelectorAll('[' + a + ']').forEach(function (el) { swapAttr(el, a); });
+    });
+    document.title = DICT[document.title.trim()] || TITLE0;
+  }
+  function setLang(lang){
+    var kk = lang === 'kk';
+    if (kk) translate();
+    else walk(document.body, function (t) { if (t.__ru !== undefined) t.nodeValue = t.__ru; });
+    if (!kk) {
+      document.title = TITLE0;
+      ['alt','aria-label','title','placeholder'].forEach(function (a) {
+        document.querySelectorAll('[' + a + ']').forEach(function (el) {
+          var o = el.getAttribute('data-orig-' + a);
+          if (o) el.setAttribute(a, o);
+        });
+      });
+    }
+    root.setAttribute('lang', kk ? 'kk' : 'ru');
+    document.querySelectorAll('.lng button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+
+  var sw = document.createElement('div');
+  sw.className = 'lng';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Тіл / Язык');
+  sw.innerHTML = '<button type="button" data-lang="kk">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"11\" fill=\"#00AFCA\"/><circle cx=\"8\" cy=\"5.5\" r=\"2.2\" fill=\"#FEC50C\"/><circle cx=\"8\" cy=\"5.5\" r=\"1\" fill=\"#00AFCA\"/><path d=\"M2.4 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/><path d=\"M10 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/></svg>" + '<b>KZ</b></button>' +
+                 '<button type="button" data-lang="ru">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"3.67\" fill=\"#fff\"/><rect y=\"3.67\" width=\"16\" height=\"3.67\" fill=\"#0039A6\"/><rect y=\"7.34\" width=\"16\" height=\"3.66\" fill=\"#D52B1E\"/></svg>" + '<b>RU</b></button>';
+  var bar = document.createElement('div');
+  bar.className = 'lng-wrap';
+  bar.appendChild(sw);
+  var hdBox = document.querySelector('header .hd-in') || document.querySelector('header .wrap') || document.querySelector('header');
+  if (hdBox) {
+    var tel = hdBox.querySelector('a[href^="tel:"], .hd-tel, .tel');
+    if (tel && tel.parentNode === hdBox) hdBox.insertBefore(bar, tel);
+    else hdBox.appendChild(bar);
+  } else {
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  sw.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    setLang(b.getAttribute('data-lang'));
+  });
+
+  var lang = DEFAULT;
+  try { lang = localStorage.getItem(KEY) || DEFAULT; } catch (e) {}
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
